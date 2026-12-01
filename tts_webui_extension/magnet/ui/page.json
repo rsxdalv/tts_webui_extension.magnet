@@ -1,0 +1,332 @@
+{
+  "schema": 1,
+  "id": "magnet-music",
+  "title": "Magnet",
+  "state": {
+    "model_name": "facebook/magnet-small-10secs",
+    "text": "",
+    "seed": 0,
+    "use_random_seed": true,
+    "use_sampling": true,
+    "top_k": 0,
+    "top_p": 0.9,
+    "temperature": 1,
+    "max_cfg_coef": 20,
+    "min_cfg_coef": 1,
+    "decoding_steps_1": 80,
+    "decoding_steps_2": 40,
+    "decoding_steps_3": 40,
+    "decoding_steps_4": 40,
+    "span_arrangement": "nonoverlap"
+  },
+  "history": "magnet-music",
+  "data": {},
+  "calls": {
+    "ext": [
+      "generate"
+    ],
+    "host": [
+      "state.reset"
+    ],
+    "logic": []
+  },
+  "root": {
+    "type": "div",
+    "children": [
+      {
+        "type": "div",
+        "props": {
+          "className": "flex w-full flex-col gap-y-4 p-4"
+        },
+        "children": [
+          {
+            "type": "div",
+            "props": {
+              "className": "flex w-full justify-center gap-x-6"
+            },
+            "children": [
+              {
+                "type": "div",
+                "props": {
+                  "className": "flex w-1/2 flex-col gap-y-2"
+                },
+                "children": [
+                  {
+                    "type": "div",
+                    "props": {
+                      "className": "cell"
+                    },
+                    "children": [
+                      {
+                        "type": "Select",
+                        "props": {
+                          "bind": "model_name",
+                          "label": "Model",
+                          "options": [
+                            {
+                              "value": "facebook/magnet-small-10secs",
+                              "label": "Music · Small · 10s"
+                            },
+                            {
+                              "value": "facebook/magnet-medium-10secs",
+                              "label": "Music · Medium · 10s"
+                            },
+                            {
+                              "value": "facebook/magnet-small-30secs",
+                              "label": "Music · Small · 30s"
+                            },
+                            {
+                              "value": "facebook/magnet-medium-30secs",
+                              "label": "Music · Medium · 30s"
+                            },
+                            {
+                              "value": "facebook/audio-magnet-small",
+                              "label": "Audio · Small"
+                            },
+                            {
+                              "value": "facebook/audio-magnet-medium",
+                              "label": "Audio · Medium"
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "div",
+                    "props": {
+                      "className": "cell flex w-full justify-between gap-2"
+                    },
+                    "children": [
+                      {
+                        "type": "Slider",
+                        "props": {
+                          "bind": "top_k",
+                          "label": "Top-K",
+                          "min": 0,
+                          "max": 250,
+                          "step": 1,
+                          "decimals": 0,
+                          "orientation": "vertical",
+                          "className": "h-40"
+                        }
+                      },
+                      {
+                        "type": "Slider",
+                        "props": {
+                          "bind": "top_p",
+                          "label": "Top-P",
+                          "min": 0,
+                          "max": 1.5,
+                          "step": 0.01,
+                          "decimals": 2,
+                          "orientation": "vertical",
+                          "className": "h-40"
+                        }
+                      },
+                      {
+                        "type": "Slider",
+                        "props": {
+                          "bind": "temperature",
+                          "label": "Temperature",
+                          "min": 0,
+                          "max": 10,
+                          "step": 0.01,
+                          "decimals": 2,
+                          "orientation": "vertical",
+                          "className": "h-40"
+                        }
+                      },
+                      {
+                        "type": "Slider",
+                        "props": {
+                          "bind": "min_cfg_coef",
+                          "label": "Min Cfg Coef",
+                          "min": 0,
+                          "max": 100,
+                          "step": 0.1,
+                          "decimals": 1,
+                          "orientation": "vertical",
+                          "className": "h-40"
+                        }
+                      },
+                      {
+                        "type": "Slider",
+                        "props": {
+                          "bind": "max_cfg_coef",
+                          "label": "Max Cfg Coef",
+                          "min": 0,
+                          "max": 100,
+                          "step": 0.1,
+                          "decimals": 1,
+                          "orientation": "vertical",
+                          "className": "h-40"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "div",
+                "props": {
+                  "className": "flex w-1/2 flex-col gap-y-4"
+                },
+                "children": [
+                  {
+                    "type": "div",
+                    "props": {
+                      "className": "cell flex flex-col items-center gap-y-2"
+                    },
+                    "children": [
+                      {
+                        "type": "p",
+                        "props": {
+                          "className": "text-sm"
+                        },
+                        "children": [
+                          "Decoding Steps: {{decoding_steps_1}} {{decoding_steps_2}} {{decoding_steps_3}} {{decoding_steps_4}}"
+                        ]
+                      },
+                      {
+                        "type": "div",
+                        "props": {
+                          "className": "flex gap-2"
+                        },
+                        "children": [
+                          {
+                            "type": "Slider",
+                            "props": {
+                              "bind": "decoding_steps_1",
+                              "min": 0,
+                              "max": 100,
+                              "step": 1,
+                              "orientation": "vertical",
+                              "className": "h-40"
+                            }
+                          },
+                          {
+                            "type": "Slider",
+                            "props": {
+                              "bind": "decoding_steps_2",
+                              "min": 0,
+                              "max": 100,
+                              "step": 1,
+                              "orientation": "vertical",
+                              "className": "h-40"
+                            }
+                          },
+                          {
+                            "type": "Slider",
+                            "props": {
+                              "bind": "decoding_steps_3",
+                              "min": 0,
+                              "max": 100,
+                              "step": 1,
+                              "orientation": "vertical",
+                              "className": "h-40"
+                            }
+                          },
+                          {
+                            "type": "Slider",
+                            "props": {
+                              "bind": "decoding_steps_4",
+                              "min": 0,
+                              "max": 100,
+                              "step": 1,
+                              "orientation": "vertical",
+                              "className": "h-40"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Radio",
+                    "props": {
+                      "bind": "span_arrangement",
+                      "label": "Span Arrangement",
+                      "options": [
+                        {
+                          "value": "nonoverlap",
+                          "label": "Non-overlap",
+                          "icon": "unlink-2"
+                        },
+                        {
+                          "value": "overlap",
+                          "label": "Overlap",
+                          "icon": "link-2"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Toggle",
+                    "props": {
+                      "bind": "use_sampling",
+                      "label": "Use Sampling"
+                    }
+                  },
+                  {
+                    "type": "SeedInput",
+                    "props": {
+                      "bind": "seed",
+                      "randomBind": "use_random_seed"
+                    }
+                  },
+                  {
+                    "type": "Button",
+                    "props": {
+                      "variant": "secondary",
+                      "onClick": {
+                        "call": "host:state.reset"
+                      }
+                    },
+                    "children": [
+                      "Reset Parameters"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "TextArea",
+            "props": {
+              "bind": "text",
+              "label": "Text",
+              "rows": 4
+            }
+          },
+          {
+            "type": "div",
+            "props": {
+              "className": "flex flex-row gap-2"
+            },
+            "children": [
+              {
+                "type": "AudioOutput",
+                "props": {
+                  "label": "Magnet Output"
+                }
+              },
+              {
+                "type": "HyperParameters"
+              }
+            ]
+          },
+          {
+            "type": "History",
+            "props": {
+              "filter": [
+                "sendToMagnet"
+              ],
+              "labelKey": "text"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
