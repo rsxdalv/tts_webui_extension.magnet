@@ -4,7 +4,6 @@ import numpy as np
 from importlib.metadata import version
 
 from tts_webui.utils.only_overlap import only_overlap
-from tts_webui.history_tab.save_to_favorites import save_to_favorites
 from tts_webui.utils.get_path_from_root import get_path_from_root
 from tts_webui.utils.list_dir_models import model_select_ui, unload_model_button
 from tts_webui.utils.randomize_seed import randomize_seed_ui
@@ -170,13 +169,6 @@ def magnet_ui():
         audio_out = gr.Audio(label="Generated Music", type="numpy")
         with gr.Row():
             folder_root = gr.Textbox(visible=False)
-            save_button = gr.Button("Save to favorites", visible=True)
-        save_button.click(
-            fn=save_to_favorites,
-            inputs=[folder_root],
-            outputs=[save_button],
-        )
-
     inputs_dict = {
         model_name: "model_name",
         text: "text",
