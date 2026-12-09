@@ -41,6 +41,9 @@ class MagnetGenerationParams(TypedDict):
 @manage_model_state("magnet")
 def get_model(model):
     from audiocraft.models.magnet import MAGNeT
+    from .torch_attention import use_torch_attention_if_xformers_missing
+
+    use_torch_attention_if_xformers_missing()
 
     return MAGNeT.get_pretrained(model)
 

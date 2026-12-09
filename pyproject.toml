@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tts_webui_extension.magnet"
-version = "0.1.1"
+version = "0.1.2"
 description = "MAGNeT generates music and sound from text with Facebook's Audiocraft non-autoregressive models"
 authors = [
     {name = "rsxdalv"}
