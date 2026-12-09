@@ -50,13 +50,18 @@ tags:
 A lossless safetensors re-export of **[{source}](https://huggingface.co/{source})** by Meta AI (Facebook Research),
 made for [tts_webui_extension.magnet](https://github.com/rsxdalv/tts_webui_extension.magnet) so the weights load without pickle.
 
-- **Original model and authors:** [{source}](https://huggingface.co/{source}), part of
-  [Audiocraft](https://github.com/facebookresearch/audiocraft).
-- **License:** CC-BY-NC-4.0, the same as the original weights (non-commercial use, attribution required). This repository
-  does not change the license or the weights; attribution belongs to the original authors at Meta AI.
-- **Changes:** none to the numbers. Every tensor was verified byte-for-byte identical to the original after reloading.
-  Only the container changed: tensors are in `.safetensors`, and the remaining checkpoint entries (the training config
-  `xp.cfg`, `version`, `exported`) are in `.json`.
+- **Original model and authors:** [{source}](https://huggingface.co/{source}) by Meta AI / FAIR (Facebook AI Research), part of
+  [Audiocraft](https://github.com/facebookresearch/audiocraft). All credit for the model belongs to them.
+- **License:** [CC-BY-NC-4.0](https://creativecommons.org/licenses/by-nc/4.0/), the same licence as the original weights.
+  This repository adds no further restrictions.
+- **Adaptation notice:** these files are an ADAPTATION of the original weights: converted from pickle
+  (`state_dict.bin` / `compression_state_dict.bin`) to safetensors plus a JSON config; weights not retrained.
+  Every tensor was verified byte-for-byte identical to the original after reloading. The training config (`xp.cfg`),
+  `version` and `exported` entries are carried unchanged in the `.json` files.
+- **Non-commercial use only:** the weights may be used for non-commercial purposes only, with attribution to the original
+  authors, as the licence requires.
+- **No warranty:** the files are provided "as is", without warranty of any kind, express or implied, and the converter's
+  author is not liable for any use of them. See the original model card for intended use and limitations.
 
 ## Files
 
