@@ -33,3 +33,4 @@ include-package-data = true
 [tool.setuptools.packages.find]
 # This will find all namespace packages automatically
 namespaces = true
+include = ["tts_webui_extension*"]  # keep scripts/ and tests/ out of the wheel

@@ -18,3 +18,9 @@ ENV/
 .idea/
 *.swp
 *.swo
+
+# Converted weights are never committed
+safetensors_out/
+*.safetensors
+*.bin
+.pytest_cache/

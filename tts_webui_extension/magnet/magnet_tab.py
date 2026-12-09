@@ -42,8 +42,10 @@ class MagnetGenerationParams(TypedDict):
 def get_model(model):
     from audiocraft.models.magnet import MAGNeT
     from .torch_attention import use_torch_attention_if_xformers_missing
+    from .safetensors_loading import install_safetensors_loading
 
     use_torch_attention_if_xformers_missing()
+    install_safetensors_loading()  # prefers rsxdalv/<model>-safetensors, falls back to the original .bin
 
     return MAGNeT.get_pretrained(model)
 
